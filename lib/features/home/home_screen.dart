@@ -3,10 +3,17 @@
 import 'package:flutter/material.dart';
 import 'package:nti7/core/colors_manager.dart';
 import 'package:nti7/core/style_manager.dart';
+import 'package:nti7/features/home/widgets/gender_card.dart';
 
-class HomeScreen extends StatelessWidget {
+class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends State<HomeScreen> {
+  String genderName = '';
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -17,6 +24,38 @@ class HomeScreen extends StatelessWidget {
         backgroundColor: ColorsManager.primalryColor,
         elevation: 10,
         shadowColor: Colors.black,
+      ),
+
+      body: Padding(
+        padding: const EdgeInsets.all(8.0),
+        child: Column(
+          children: [
+            Row(
+              children: [
+                GenderCard(
+                  icon: Icons.male,
+                  title: 'Male',
+                  isSelected: genderName == 'male',
+                  ontap: () {
+                    setState(() {
+                      genderName = 'male';
+                    });
+                  },
+                ),
+                GenderCard(
+                  icon: Icons.female,
+                  title: 'Female',
+                  isSelected: genderName == 'female',
+                  ontap: () {
+                    setState(() {
+                      genderName = 'female';
+                    });
+                  },
+                ),
+              ],
+            ),
+          ],
+        ),
       ),
     );
   }
