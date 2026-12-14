@@ -3,6 +3,7 @@
 import 'package:flutter/material.dart';
 import 'package:nti7/core/colors_manager.dart';
 import 'package:nti7/core/style_manager.dart';
+import 'package:nti7/features/home/widgets/age_and_weight.dart';
 import 'package:nti7/features/home/widgets/gender_card.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -15,6 +16,8 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   String genderName = '';
   double height = 150;
+  int age = 20;
+  int weight = 150;
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -82,6 +85,14 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
                 ],
               ),
+            ),
+            SizedBox(height: 20),
+
+            Row(
+              children: [
+                AgeAndWieghtCard(isAge: true, age: age, wieght: weight),
+                AgeAndWieghtCard(isAge: false, age: age, wieght: weight),
+              ],
             ),
           ],
         ),
