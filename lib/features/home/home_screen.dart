@@ -14,6 +14,7 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   String genderName = '';
+  double height = 150;
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -53,6 +54,34 @@ class _HomeScreenState extends State<HomeScreen> {
                   },
                 ),
               ],
+            ),
+
+            SizedBox(height: 20),
+            Container(
+              decoration: BoxDecoration(
+                color: Colors.grey.withValues(alpha: 0.2),
+                borderRadius: BorderRadius.circular(10),
+              ),
+              child: Column(
+                children: [
+                  Text('height', style: StyleManager.white30Bold),
+                  Text(
+                    '${height.toInt()} cm ',
+                    style: StyleManager.white30Bold,
+                  ),
+                  Slider(
+                    activeColor: ColorsManager.secColor,
+                    min: 100,
+                    max: 200,
+                    value: height,
+                    onChanged: (value) {
+                      setState(() {
+                        height = value;
+                      });
+                    },
+                  ),
+                ],
+              ),
             ),
           ],
         ),
