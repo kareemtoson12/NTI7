@@ -1,6 +1,9 @@
 // Karim Toson || kareemtoson1@gmail.com || Fri Dec 18 2026 16:39:42
 
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:nti7/features/home/cubit/home_cubit.dart';
+import 'package:nti7/features/home/cubit/states.dart';
 import 'package:nti7/features/home/widgets/todo_card.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -32,7 +35,23 @@ class _HomeScreenState extends State<HomeScreen> {
           padding: const EdgeInsets.all(8.0),
           child: Column(
             children: [
-              TodoCard(title: 'todo', onDelete: () {}),
+              BlocBuilder<HomeCubit, HomeState>(
+                builder: (context, state) {
+                  return Expanded(
+                    child: ListView.builder(
+                      itemCount: state.todos.length,
+                      itemBuilder: (context, index) {
+                        return TodoCard(
+                          title: state.todos[index],
+                          onDelete: () {
+                            context.read<HomeCubit>().deleteTodo(index);
+                          },
+                        );
+                      },
+                    ),
+                  );
+                },
+              ),
               Spacer(),
               Row(
                 children: [
@@ -59,7 +78,10 @@ class _HomeScreenState extends State<HomeScreen> {
                           borderRadius: BorderRadius.circular(8),
                         ),
                       ),
-                      onPressed: () {},
+                      onPressed: () {
+                        context.read<HomeCubit>().addTodo(controller.text);
+                        controller.clear();
+                      },
                       child: Text('Add'),
                     ),
                   ),
