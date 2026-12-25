@@ -1,4 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:nti7/features/home/cubit/home_cubit.dart';
+import 'package:nti7/features/home/cubit/states.dart';
+import 'package:nti7/features/home/models/person_model.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -36,10 +40,41 @@ class _HomeScreenState extends State<HomeScreen> {
             Row(
               mainAxisAlignment: .spaceBetween,
               children: [
-                ElevatedButton(onPressed: () {}, child: Text('save')),
-                ElevatedButton(onPressed: () {}, child: Text('delete')),
-                ElevatedButton(onPressed: () {}, child: Text('get')),
+                ElevatedButton(
+                  onPressed: () {
+                    context.read<HomeCubit>().savePerson(
+                      PersonModel(
+                        name: nameController.text,
+                        age: int.parse(ageController.text),
+                      ),
+                    );
+                  },
+                  child: Text('save'),
+                ),
+                ElevatedButton(
+                  onPressed: () {
+                    context.read<HomeCubit>().deleteData();
+                  },
+                  child: Text('delete'),
+                ),
+                ElevatedButton(
+                  onPressed: () {
+                    context.read<HomeCubit>().getData();
+                  },
+                  child: Text('get'),
+                ),
               ],
+            ),
+            BlocBuilder<HomeCubit, HomeStates>(
+              builder: (context, state) {
+                if (state is HomeGetStates) {
+                  return Text(
+                    'My name ${state.personData.name} is  my age is${state.personData.age} ',
+                  );
+                } else {
+                  return SizedBox.shrink();
+                }
+              },
             ),
           ],
         ),

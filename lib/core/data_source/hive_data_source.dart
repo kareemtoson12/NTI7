@@ -7,4 +7,12 @@ class DataSource {
   Future<void> saveData(PersonModel personData) async {
     await _box.put('person', personData);
   }
+
+  PersonModel getData() {
+    return _box.get("person");
+  }
+
+  Future<void> deleteData() async {
+    await _box.delete('person');
+  }
 }
